@@ -2083,6 +2083,57 @@ def _index_extra_env(arm: Arm) -> dict:
     return env
 
 
+def _configured_embedder(arm: Arm, config: dict) -> Optional[str]:
+    """The real embedder this arm's index build asks for, or None.
+
+    A command list says so with `--embedder <name>`; the legacy builtin passes
+    the experiment config's `repowise.embedder`, except in index-only mode,
+    which builds no vectors at all. `mock` is not a real embedder.
+    """
+    index = arm.index or {}
+    if index.get("command"):
+        argv = [str(a) for a in index["command"]]
+        name = next((argv[i + 1] for i, a in enumerate(argv[:-1])
+                     if a == "--embedder"), None)
+    elif index.get("builtin") == "repowise_legacy":
+        name = (config.get("repowise") or {}).get("embedder")
+    else:
+        name = None
+    return name if name and str(name).lower() != "mock" else None
+
+
+def _refuse_unproven_embedding(evidence: dict, arm: Arm, config: dict) -> None:
+    """Mark the index failed unless its vectors prove a real embedder wrote them.
+
+    D13: an 8-dimension index is not a measurement of repowise. Nor is one whose
+    width cannot be read at all, when the build asked for a real embedder: that
+    is how a mock index on repowise 0.63+ passed this gate while the proof only
+    knew the LanceDB layout. Fail closed, so an unreadable proof refuses the
+    cell instead of grading it. An arm that asked for no embedder is untouched.
+    """
+    if "index_vector_dim" not in evidence:
+        return
+    if evidence.get("index_embedder_mock"):
+        evidence["failed"] = (
+            f"index is mock-embedded (vector dim "
+            f"{evidence.get('index_vector_dim')}); the vector retrieval leg "
+            f"cannot run against it (finding D13)"
+        )
+        return
+    embedder = _configured_embedder(arm, config)
+    if evidence.get("index_vector_dim") is None and embedder \
+            and not evidence.get("failed"):
+        probe_error = evidence.get("index_embedder_probe_error")
+        evidence["failed"] = (
+            f"index embedding unproven: built with --embedder {embedder} but "
+            f"no vector width could be read off the index (store "
+            f"{evidence.get('index_vector_store') or 'not found'}"
+            f"{f', probe error {probe_error}' if probe_error else ''}); "
+            f"refusing it rather than grading a possibly mock-embedded index "
+            f"(finding D13)"
+        )
+
+
 def ensure_arm_index(arm: Arm, tree: Path, repo_name: str, config: dict,
                      metrics: RunMetrics) -> dict:
     """Build this arm's index once per (tree-owner, repo). Returns evidence."""
@@ -2165,12 +2216,7 @@ def ensure_arm_index(arm: Arm, tree: Path, repo_name: str, config: dict,
                         "prebuild_seconds": stamped.get("wall_seconds"),
                         "prebuild_rc": stamped.get("rc")}
             evidence.update(arm_registry.index_embedding_proof(arm, tree))
-            if evidence.get("index_embedder_mock"):
-                evidence["failed"] = (
-                    f"index is mock-embedded (vector dim "
-                    f"{evidence.get('index_vector_dim')}); the vector retrieval "
-                    f"leg cannot run against it (finding D13)"
-                )
+            _refuse_unproven_embedding(evidence, arm, config)
             metrics.index_time_seconds = 0.0
             _ARM_INDEX_DONE[key] = evidence
             return evidence
@@ -2204,13 +2250,7 @@ def ensure_arm_index(arm: Arm, tree: Path, repo_name: str, config: dict,
             if evidence.get("rc") not in (0, None):
                 evidence["failed"] = f"build exited {evidence['rc']}"
 
-        # D13: an 8-dimension index is not a measurement of repowise.
-        if evidence.get("index_embedder_mock"):
-            evidence["failed"] = (
-                f"index is mock-embedded (vector dim "
-                f"{evidence.get('index_vector_dim')}); the vector retrieval leg "
-                f"cannot run against it (finding D13)"
-            )
+        _refuse_unproven_embedding(evidence, arm, config)
 
         metrics.index_time_seconds = float(evidence.get("seconds") or 0.0)
         _ARM_INDEX_DONE[key] = evidence

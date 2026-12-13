@@ -178,7 +178,21 @@ def block_visible(tree: Path) -> str | None:
 
 
 def vector_dim(tree: Path) -> int | None:
-    """Vector width off the index itself. 8 is MockEmbedder; D13 is why."""
+    """Vector width off the index itself. 8 is MockEmbedder; D13 is why.
+
+    repowise 0.63+ records the width in `vectors/manifest.json`, valid only
+    once the store holds segments; `lancedb/` is read for older indexes.
+    """
+    try:
+        manifest = json.loads((tree / ".repowise" / "vectors" / "manifest.json")
+                              .read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        manifest = None
+    if isinstance(manifest, dict):
+        dim = manifest.get("dim")
+        ok = (manifest.get("segments") and isinstance(dim, int)
+              and not isinstance(dim, bool) and dim > 0)
+        return dim if ok else None
     lance = tree / ".repowise" / "lancedb"
     if not lance.exists():
         return None
