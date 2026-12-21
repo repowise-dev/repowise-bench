@@ -1,0 +1,142 @@
+{
+ "version": "a2e8d881d1",
+ "repo": "ktor-samples",
+ "oracle": "kotlin/ktor-samples/oracle.jsonl",
+ "rows": {
+  "raw": {
+   "edges_in_scope": 300,
+   "oracle_edges": 347,
+   "matched": 292,
+   "contradicted": 8,
+   "unjudged": 0,
+   "precision": 0.9733,
+   "recall": 0.8415,
+   "precision_ci": [
+    0.9483,
+    0.9864
+   ],
+   "recall_ci": [
+    0.7994,
+    0.8762
+   ]
+  },
+  "sites": {
+   "edges_in_scope": 293,
+   "oracle_edges": 347,
+   "matched": 285,
+   "contradicted": 8,
+   "unjudged": 0,
+   "precision": 0.9727,
+   "recall": 0.8213,
+   "precision_ci": [
+    0.9471,
+    0.9861
+   ],
+   "recall_ci": [
+    0.7776,
+    0.858
+   ]
+  },
+  "ctor": {
+   "edges_in_scope": 300,
+   "oracle_edges": 347,
+   "matched": 293,
+   "contradicted": 7,
+   "unjudged": 0,
+   "precision": 0.9767,
+   "recall": 0.8444,
+   "precision_ci": [
+    0.9526,
+    0.9887
+   ],
+   "recall_ci": [
+    0.8025,
+    0.8787
+   ]
+  },
+  "sites+ctor": {
+   "edges_in_scope": 293,
+   "oracle_edges": 347,
+   "matched": 286,
+   "contradicted": 7,
+   "unjudged": 0,
+   "precision": 0.9761,
+   "recall": 0.8242,
+   "precision_ci": [
+    0.9515,
+    0.9884
+   ],
+   "recall_ci": [
+    0.7807,
+    0.8606
+   ]
+  }
+ },
+ "sites_dropped_examples": [
+  [
+   "filelisting/src/main/kotlin/io/ktor/samples/filelisting/FileListingApplication.kt",
+   [
+    223,
+    225
+   ],
+   "filelisting/src/main/kotlin/io/ktor/samples/filelisting/FileListingApplication.kt::listSuspend",
+   "filelisting/src/main/kotlin/io/ktor/samples/filelisting/FileListingApplication.kt::FileInfo"
+  ],
+  [
+   "httpbin/src/main/kotlin/io/ktor/samples/httpbin/Auth.kt",
+   [
+    29,
+    52,
+    75
+   ],
+   "httpbin/src/main/kotlin/io/ktor/samples/httpbin/Auth.kt::auth",
+   "httpbin/src/main/kotlin/io/ktor/samples/httpbin/OpenAPI.kt::schemaWithExamples"
+  ],
+  [
+   "httpbin/src/main/kotlin/io/ktor/samples/httpbin/Cookies.kt",
+   [
+    28,
+    57,
+    97
+   ],
+   "httpbin/src/main/kotlin/io/ktor/samples/httpbin/Cookies.kt::cookies",
+   "httpbin/src/main/kotlin/io/ktor/samples/httpbin/OpenAPI.kt::schemaWithExamples"
+  ],
+  [
+   "httpbin/src/main/kotlin/io/ktor/samples/httpbin/Dynamic.kt",
+   [
+    367
+   ],
+   "httpbin/src/main/kotlin/io/ktor/samples/httpbin/Dynamic.kt::dynamic",
+   "httpbin/src/main/kotlin/io/ktor/samples/httpbin/OpenAPI.kt::schemaWithExamples"
+  ],
+  [
+   "httpbin/src/main/kotlin/io/ktor/samples/httpbin/RequestInspection.kt",
+   [
+    21,
+    34,
+    47
+   ],
+   "httpbin/src/main/kotlin/io/ktor/samples/httpbin/RequestInspection.kt::requestInspection",
+   "httpbin/src/main/kotlin/io/ktor/samples/httpbin/OpenAPI.kt::schemaWithExamples"
+  ],
+  [
+   "httpbin/src/main/kotlin/io/ktor/samples/httpbin/ResponseFormats.kt",
+   [
+    46,
+    71,
+    96
+   ],
+   "httpbin/src/main/kotlin/io/ktor/samples/httpbin/ResponseFormats.kt::responseFormats",
+   "httpbin/src/main/kotlin/io/ktor/samples/httpbin/OpenAPI.kt::schemaWithExamples"
+  ],
+  [
+   "redirect-with-exception/src/main/kotlin/io/ktor/samples/redirectwithexception/RedirectWithExceptionApplication.kt",
+   [
+    55
+   ],
+   "redirect-with-exception/src/main/kotlin/io/ktor/samples/redirectwithexception/RedirectWithExceptionApplication.kt::module",
+   "redirect-with-exception/src/main/kotlin/io/ktor/samples/redirectwithexception/RedirectWithExceptionApplication.kt::registerSessionNotFoundRedirect"
+  ]
+ ]
+}

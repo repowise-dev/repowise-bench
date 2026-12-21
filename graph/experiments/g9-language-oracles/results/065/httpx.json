@@ -1,0 +1,111 @@
+{
+ "version": "a2e8d881d1",
+ "repo": "httpx",
+ "oracle": "python/httpx/oracle_jedi_v2.jsonl",
+ "rows": {
+  "raw": {
+   "edges_in_scope": 1505,
+   "oracle_edges": 1752,
+   "matched": 1479,
+   "contradicted": 7,
+   "unjudged": 19,
+   "precision": 0.9953,
+   "recall": 0.8442,
+   "precision_ci": [
+    0.9903,
+    0.9977
+   ],
+   "recall_ci": [
+    0.8264,
+    0.8604
+   ]
+  },
+  "sites": {
+   "edges_in_scope": 1497,
+   "oracle_edges": 1752,
+   "matched": 1471,
+   "contradicted": 7,
+   "unjudged": 19,
+   "precision": 0.9953,
+   "recall": 0.8396,
+   "precision_ci": [
+    0.9903,
+    0.9977
+   ],
+   "recall_ci": [
+    0.8217,
+    0.856
+   ]
+  }
+ },
+ "sites_dropped_examples": [
+  [
+   "httpx/_models.py",
+   [
+    1089,
+    1093
+   ],
+   "httpx/_models.py::Cookies::__init__",
+   "httpx/_models.py::Cookies::set"
+  ],
+  [
+   "httpx/_models.py",
+   [
+    1211
+   ],
+   "httpx/_models.py::Cookies::__setitem__",
+   "httpx/_models.py::Cookies::set"
+  ],
+  [
+   "httpx/_urls.py",
+   [
+    343
+   ],
+   "httpx/_urls.py::URL::copy_set_param",
+   "httpx/_urls.py::QueryParams::set"
+  ],
+  [
+   "tests/models/test_cookies.py",
+   [
+    26
+   ],
+   "tests/models/test_cookies.py::test_cookies_update",
+   "httpx/_models.py::Cookies::set"
+  ],
+  [
+   "tests/models/test_cookies.py",
+   [
+    35,
+    36
+   ],
+   "tests/models/test_cookies.py::test_cookies_with_domain",
+   "httpx/_models.py::Cookies::set"
+  ],
+  [
+   "tests/models/test_cookies.py",
+   [
+    47,
+    48
+   ],
+   "tests/models/test_cookies.py::test_cookies_with_domain_and_path",
+   "httpx/_models.py::Cookies::set"
+  ],
+  [
+   "tests/models/test_cookies.py",
+   [
+    92,
+    93
+   ],
+   "tests/models/test_cookies.py::test_cookies_repr",
+   "httpx/_models.py::Cookies::set"
+  ],
+  [
+   "tests/models/test_queryparams.py",
+   [
+    104
+   ],
+   "tests/models/test_queryparams.py::test_queryparam_set",
+   "httpx/_urls.py::QueryParams::set"
+  ]
+ ]
+}
