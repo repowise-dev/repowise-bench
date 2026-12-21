@@ -2,7 +2,7 @@
 
 One row per file in this folder. Precision = matched / (matched + contradicted), recall = matched / answer-key edges. "Raw precision" is the same build scored with neither grading rule.
 
-| Language | Repository | Set | Answer key | Graded with | Precision | Recall | Edges | Raw precision |
+| Language | Repository | Set | Answer key | Graded with | Precision | Recall | Key edges | Raw precision |
 |---|---|---|---|---|---:|---:|---:|---:|
 | Go | gitleaks | dev | scip-go | strict | 1.000 | 0.991 | 1,596 | 1.000 |
 | Go | goldmark | held out | scip-go | strict | 0.996 | 0.824 | 1,712 | 0.996 |

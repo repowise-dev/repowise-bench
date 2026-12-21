@@ -10,7 +10,8 @@ Usage (from this directory):
         --repo path/to/gitleaks --repo-name gitleaks \
         --out results/go/gitleaks/score.json
 
-With no `--overload-set`, this is still a pure delegation to
+With none of `--overload-set`, `--ambiguous-callers`, `--unjudged-edges`,
+`--ctor-at-class` or `--graded-sites`, this is still a pure delegation to
 `compare.main()` -- unrecognised flags are peeled off first, so every
 existing caller's command line behaves exactly as before.
 
@@ -39,8 +40,9 @@ lines holds a call to that callee's name in the sites file (`sites.py`, run
 with the repowise build the answer key's call sites were taken from). An edge
 from a call-site form the key never examined (calls inside Rust macro
 arguments, C# object initializers `new X { }`) is then not graded, instead of
-counting as contradicted. It only removes edges at unexamined sites, so on a
-build with no new call-site form it changes nothing.
+counting as contradicted. An edge with no recorded call line is kept. It only
+removes edges at unexamined sites, so on a build with no new call-site form it
+changes nothing.
 """
 
 from __future__ import annotations
@@ -194,8 +196,9 @@ def _load_unjudged_edges(path: str) -> set[Key]:
     oracle and the arm keys alike."""
     out: set[Key] = set()
     for line in Path(path).read_text(encoding="utf-8").splitlines():
-        if line.strip():
-            cf, cl, tf, tl = line.split("\t")
+        fields = line.split("\t")
+        if len(fields) == 4:
+            cf, cl, tf, tl = fields
             out.add((cf, int(cl), tf, int(tl)))
     return out
 
@@ -203,6 +206,9 @@ def _load_unjudged_edges(path: str) -> set[Key]:
 def _load_graded_sites(path: str) -> dict[str, set[tuple[int, str]]]:
     """`sites.py` output: {file: [[line, callee_name], ...]}."""
     raw = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not raw:
+        # An empty file would leave every edge with a call line ungraded.
+        raise SystemExit(f"--graded-sites {path}: no call sites in the file")
     return {f: {(int(line), name) for line, name in sites} for f, sites in raw.items()}
 
 
@@ -274,6 +280,9 @@ def main() -> int:
 
     if ours.overload_set and not ours.language:
         print("--overload-set requires --language", file=sys.stderr)
+        return 2
+    if ours.overload_set and ours.language not in callsites.LANG_TABLE:
+        print(f"--overload-set has no declaration table for {ours.language}", file=sys.stderr)
         return 2
 
     ap = argparse.ArgumentParser()

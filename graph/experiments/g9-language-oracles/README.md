@@ -36,9 +36,14 @@ Each is a `score.py` flag for the repowise arm.
   object initializers (`new X { }`). Those edges have no answer in the key.
   `sites.py`, run with the key's build on the path, lists the sites the key
   examined, and the flag keeps an edge only if one of its call lines holds a
-  call to that callee's name there. It removes edges and never changes a graded
+  call to that callee's name there. An edge with no recorded call line is
+  kept. It removes edges and never changes a graded
   one: matched counts are the same with and without it in every Rust and C#
   cell.
+
+`--unjudged-edges` takes the `<oracle>.unjudged.txt` file written beside some
+answer keys: (caller, callee) pairs the indexer left unresolved. They are
+removed from the answer key and from repowise's edges alike.
 
 Each file in `results/065/` also carries the raw score (neither rule), and
 `TABLE.md` prints raw precision beside the graded one.
