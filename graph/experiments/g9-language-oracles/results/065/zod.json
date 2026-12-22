@@ -1,0 +1,79 @@
+{
+ "oracle": {
+  "_header": true,
+  "oracle": "typescript 5.9.3 checker",
+  "algorithm": "tsc-resolved-signature",
+  "tests_included": false,
+  "tsconfig": null,
+  "config_errors": 0,
+  "subdirs": [
+   "packages/zod/src"
+  ],
+  "analysed_file_count": 116,
+  "root_count": null,
+  "load_errors": 0,
+  "counts": {
+   "call_sites": 4889,
+   "resolved": 4634,
+   "unresolved": 255,
+   "top_level": 489,
+   "external_target": 1417,
+   "abstract_target": 1038,
+   "emitted": 1269,
+   "jsx_skipped": 0,
+   "functions": 1106,
+   "functions_withheld": 353,
+   "functions_judged": 753
+  }
+ },
+ "repo": "zod",
+ "arms": {
+  "repowise": {
+   "version": "a2e8d881d1",
+   "edges_in_scope": 1654,
+   "oracle_edges": 1269,
+   "matched": 1011,
+   "recall": 0.7967,
+   "recall_ci": [
+    0.7737,
+    0.8179
+   ],
+   "outside_oracle": 643,
+   "outside_share": 0.3888,
+   "contradicted": 3,
+   "unjudged": 640,
+   "precision_vs_oracle": 0.997,
+   "precision_ci": [
+    0.9913,
+    0.999
+   ],
+   "unjudged_share": 0.3869,
+   "line_offsets_top": [
+    [
+     "(0, 0)",
+     1011
+    ],
+    [
+     "no_file_pair",
+     281
+    ],
+    [
+     "(5, 8)",
+     40
+    ],
+    [
+     "(5, 9)",
+     4
+    ],
+    [
+     "(9, 0)",
+     4
+    ],
+    [
+     "(28, 0)",
+     2
+    ]
+   ]
+  }
+ }
+}

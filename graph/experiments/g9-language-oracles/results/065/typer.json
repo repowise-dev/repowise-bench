@@ -1,0 +1,99 @@
+{
+ "version": "a2e8d881d1",
+ "repo": "typer",
+ "oracle": "heldout/python/typer/oracle_jedi_v2.jsonl",
+ "rows": {
+  "raw": {
+   "edges_in_scope": 2666,
+   "oracle_edges": 2099,
+   "matched": 1785,
+   "contradicted": 65,
+   "unjudged": 816,
+   "precision": 0.9649,
+   "recall": 0.8504,
+   "precision_ci": [
+    0.9555,
+    0.9723
+   ],
+   "recall_ci": [
+    0.8345,
+    0.865
+   ]
+  },
+  "sites": {
+   "edges_in_scope": 2659,
+   "oracle_edges": 2099,
+   "matched": 1778,
+   "contradicted": 65,
+   "unjudged": 816,
+   "precision": 0.9647,
+   "recall": 0.8471,
+   "precision_ci": [
+    0.9553,
+    0.9722
+   ],
+   "recall_ci": [
+    0.831,
+    0.8618
+   ]
+  }
+ },
+ "sites_dropped_examples": [
+  [
+   "typer/_completion_classes.py",
+   [
+    40
+   ],
+   "typer/_completion_classes.py::BashComplete::get_completion_args",
+   "typer/_click/shell_completion.py::split_arg_string"
+  ],
+  [
+   "typer/_completion_classes.py",
+   [
+    111
+   ],
+   "typer/_completion_classes.py::ZshComplete::get_completion_args",
+   "typer/_click/shell_completion.py::split_arg_string"
+  ],
+  [
+   "typer/_completion_classes.py",
+   [
+    162
+   ],
+   "typer/_completion_classes.py::FishComplete::get_completion_args",
+   "typer/_click/shell_completion.py::split_arg_string"
+  ],
+  [
+   "typer/_completion_classes.py",
+   [
+    216
+   ],
+   "typer/_completion_classes.py::PowerShellComplete::get_completion_args",
+   "typer/_click/shell_completion.py::split_arg_string"
+  ],
+  [
+   "typer/testing.py",
+   [
+    285
+   ],
+   "typer/testing.py::CliRunner::invoke",
+   "typer/main.py::get_command"
+  ],
+  [
+   "typer/_click/utils.py",
+   [
+    139
+   ],
+   "typer/_click/utils.py::LazyFile::__getattr__",
+   "typer/_click/utils.py::LazyFile::open"
+  ],
+  [
+   "typer/_click/utils.py",
+   [
+    188
+   ],
+   "typer/_click/utils.py::LazyFile::__iter__",
+   "typer/_click/utils.py::LazyFile::open"
+  ]
+ ]
+}

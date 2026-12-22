@@ -1,0 +1,397 @@
+{
+ "version": "a2e8d881d1",
+ "repo": "okio",
+ "oracle": "kotlin/okio/oracle.jsonl",
+ "rows": {
+  "raw": {
+   "edges_in_scope": 1148,
+   "oracle_edges": 1468,
+   "matched": 955,
+   "contradicted": 168,
+   "unjudged": 25,
+   "precision": 0.8504,
+   "recall": 0.6505,
+   "precision_ci": [
+    0.8283,
+    0.8701
+   ],
+   "recall_ci": [
+    0.6258,
+    0.6745
+   ]
+  },
+  "sites": {
+   "edges_in_scope": 1081,
+   "oracle_edges": 1468,
+   "matched": 911,
+   "contradicted": 165,
+   "unjudged": 5,
+   "precision": 0.8467,
+   "recall": 0.6206,
+   "precision_ci": [
+    0.8239,
+    0.8669
+   ],
+   "recall_ci": [
+    0.5955,
+    0.645
+   ]
+  },
+  "ctor": {
+   "edges_in_scope": 1148,
+   "oracle_edges": 1468,
+   "matched": 1026,
+   "contradicted": 101,
+   "unjudged": 21,
+   "precision": 0.9104,
+   "recall": 0.6989,
+   "precision_ci": [
+    0.8923,
+    0.9257
+   ],
+   "recall_ci": [
+    0.6749,
+    0.7218
+   ]
+  },
+  "sites+ctor": {
+   "edges_in_scope": 1081,
+   "oracle_edges": 1468,
+   "matched": 982,
+   "contradicted": 98,
+   "unjudged": 1,
+   "precision": 0.9093,
+   "recall": 0.6689,
+   "precision_ci": [
+    0.8906,
+    0.925
+   ],
+   "recall_ci": [
+    0.6445,
+    0.6925
+   ]
+  }
+ },
+ "sites_dropped_examples": [
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    77
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::utf8",
+   "okio/src/commonMain/kotlin/okio/internal/ByteString.kt::commonUtf8"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    79
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::base64#1",
+   "okio/src/commonMain/kotlin/okio/internal/ByteString.kt::commonBase64"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    82
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::base64#0",
+   "okio/src/commonMain/kotlin/okio/internal/ByteString.kt::commonBase64"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    84
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::base64Url#1",
+   "okio/src/commonMain/kotlin/okio/internal/ByteString.kt::commonBase64Url"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    87
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::base64Url#0",
+   "okio/src/commonMain/kotlin/okio/internal/ByteString.kt::commonBase64"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    89
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::hex",
+   "okio/src/commonMain/kotlin/okio/internal/ByteString.kt::commonHex"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    91
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::md5",
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::digest"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    91
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::md5",
+   "okio/src/hashFunctions/kotlin/okio/internal/Md5.kt::Md5"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    93
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::sha1",
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::digest"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    93
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::sha1",
+   "okio/src/hashFunctions/kotlin/okio/internal/Sha1.kt::Sha1"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    95
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::sha256",
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::digest"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    95
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::sha256",
+   "okio/src/hashFunctions/kotlin/okio/internal/Sha256.kt::Sha256"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    97
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::sha512",
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::digest"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    97
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::sha512",
+   "okio/src/hashFunctions/kotlin/okio/internal/Sha512.kt::Sha512"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    100
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::hmacSha1",
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::digest"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    100
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::hmacSha1",
+   "okio/src/hashFunctions/kotlin/okio/internal/Hmac.kt::Hmac::sha1"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    103
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::hmacSha256",
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::digest"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    103
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::hmacSha256",
+   "okio/src/hashFunctions/kotlin/okio/internal/Hmac.kt::Hmac::sha256"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    106
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::hmacSha512",
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::digest"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    106
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::hmacSha512",
+   "okio/src/hashFunctions/kotlin/okio/internal/Hmac.kt::Hmac::sha512"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    109
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::digest",
+   "okio/src/hashFunctions/kotlin/okio/internal/HashFunction.kt::HashFunction::update"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    110
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::digest",
+   "okio/src/hashFunctions/kotlin/okio/internal/HashFunction.kt::HashFunction::digest"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    111
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::digest",
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    114
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::toAsciiLowercase",
+   "okio/src/commonMain/kotlin/okio/internal/ByteString.kt::commonToAsciiLowercase"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    116
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::toAsciiUppercase",
+   "okio/src/commonMain/kotlin/okio/internal/ByteString.kt::commonToAsciiUppercase"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    119
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::substring",
+   "okio/src/commonMain/kotlin/okio/internal/ByteString.kt::commonSubstring"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    122
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::internalGet",
+   "okio/src/commonMain/kotlin/okio/CommonPlatform.kt::ArrayIndexOutOfBoundsException"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    123
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::internalGet",
+   "okio/src/commonMain/kotlin/okio/internal/ByteString.kt::commonGetByte"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    126
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::get",
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::internalGet"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    129
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::size",
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::getSize"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    131
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::getSize",
+   "okio/src/commonMain/kotlin/okio/internal/ByteString.kt::commonGetSize"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    133
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::toByteArray",
+   "okio/src/commonMain/kotlin/okio/internal/ByteString.kt::commonToByteArray"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    135
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::internalArray",
+   "okio/src/commonMain/kotlin/okio/internal/ByteString.kt::commonInternalArray"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    159
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::copyInto",
+   "okio/src/commonMain/kotlin/okio/internal/ByteString.kt::commonCopyInto"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    161
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::startsWith#1(ByteString)",
+   "okio/src/commonMain/kotlin/okio/internal/ByteString.kt::commonStartsWith#1(ByteString,ByteString)"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    163
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::startsWith#1(ByteArray)",
+   "okio/src/commonMain/kotlin/okio/internal/ByteString.kt::commonStartsWith#1(ByteString,ByteArray)"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    165
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::endsWith#1(ByteString)",
+   "okio/src/commonMain/kotlin/okio/internal/ByteString.kt::commonEndsWith#1(ByteString,ByteString)"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    167
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::endsWith#1(ByteArray)",
+   "okio/src/commonMain/kotlin/okio/internal/ByteString.kt::commonEndsWith#1(ByteString,ByteArray)"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    169
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::indexOf#2(ByteString,Int)",
+   "okio/src/commonMain/kotlin/okio/Buffer.kt::Buffer::indexOf#2(Byte,Long)"
+  ],
+  [
+   "okio/src/appleMain/kotlin/okio/ByteString.kt",
+   [
+    169
+   ],
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::indexOf#2(ByteString,Int)",
+   "okio/src/appleMain/kotlin/okio/ByteString.kt::ByteString::internalArray"
+  ]
+ ]
+}

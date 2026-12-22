@@ -1,0 +1,204 @@
+{
+ "version": "a2e8d881d1",
+ "repo": "eShopOnWeb",
+ "oracle": "csharp/eShopOnWeb/oracle_v3.jsonl",
+ "rows": {
+  "raw": {
+   "edges_in_scope": 219,
+   "oracle_edges": 185,
+   "matched": 165,
+   "contradicted": 18,
+   "unjudged": 36,
+   "precision": 0.9016,
+   "recall": 0.8919,
+   "precision_ci": [
+    0.8499,
+    0.9369
+   ],
+   "recall_ci": [
+    0.8389,
+    0.9289
+   ]
+  },
+  "sites": {
+   "edges_in_scope": 201,
+   "oracle_edges": 185,
+   "matched": 165,
+   "contradicted": 6,
+   "unjudged": 30,
+   "precision": 0.9649,
+   "recall": 0.8919,
+   "precision_ci": [
+    0.9256,
+    0.9838
+   ],
+   "recall_ci": [
+    0.8389,
+    0.9289
+   ]
+  }
+ },
+ "sites_dropped_examples": [
+  [
+   "src/Infrastructure/Identity/AppIdentityDbContextSeed.cs",
+   [
+    20,
+    24
+   ],
+   "src/Infrastructure/Identity/AppIdentityDbContextSeed.cs::AppIdentityDbContextSeed::SeedAsync",
+   "src/Infrastructure/Identity/ApplicationUser.cs::ApplicationUser"
+  ],
+  [
+   "src/PublicApi/CatalogItemEndpoints/CatalogItemGetByIdEndpoint.cs",
+   [
+    42
+   ],
+   "src/PublicApi/CatalogItemEndpoints/CatalogItemGetByIdEndpoint.cs::CatalogItemGetByIdEndpoint::HandleAsync",
+   "src/PublicApi/CatalogItemEndpoints/CatalogItemDto.cs::CatalogItemDto"
+  ],
+  [
+   "src/PublicApi/CatalogItemEndpoints/CreateCatalogItemEndpoint.cs",
+   [
+    63
+   ],
+   "src/PublicApi/CatalogItemEndpoints/CreateCatalogItemEndpoint.cs::CreateCatalogItemEndpoint::HandleAsync",
+   "src/PublicApi/CatalogItemEndpoints/CatalogItemDto.cs::CatalogItemDto"
+  ],
+  [
+   "src/PublicApi/CatalogItemEndpoints/UpdateCatalogItemEndpoint.cs",
+   [
+    54
+   ],
+   "src/PublicApi/CatalogItemEndpoints/UpdateCatalogItemEndpoint.cs::UpdateCatalogItemEndpoint::HandleAsync",
+   "src/PublicApi/CatalogItemEndpoints/CatalogItemDto.cs::CatalogItemDto"
+  ],
+  [
+   "src/Web/Areas/Identity/Pages/Account/Register.cshtml.cs",
+   [
+    71
+   ],
+   "src/Web/Areas/Identity/Pages/Account/Register.cshtml.cs::RegisterModel::OnPostAsync",
+   "src/Infrastructure/Identity/ApplicationUser.cs::ApplicationUser"
+  ],
+  [
+   "src/Web/Controllers/ManageController.cs",
+   [
+    55
+   ],
+   "src/Web/Controllers/ManageController.cs::ManageController::MyAccount#0",
+   "src/Web/ViewModels/Manage/IndexViewModel.cs::IndexViewModel"
+  ],
+  [
+   "src/Web/Controllers/ManageController.cs",
+   [
+    151
+   ],
+   "src/Web/Controllers/ManageController.cs::ManageController::ChangePassword#0",
+   "src/Web/ViewModels/Manage/ChangePasswordViewModel.cs::ChangePasswordViewModel"
+  ],
+  [
+   "src/Web/Controllers/ManageController.cs",
+   [
+    201
+   ],
+   "src/Web/Controllers/ManageController.cs::ManageController::SetPassword#0",
+   "src/Web/ViewModels/Manage/SetPasswordViewModel.cs::SetPasswordViewModel"
+  ],
+  [
+   "src/Web/Controllers/ManageController.cs",
+   [
+    242
+   ],
+   "src/Web/Controllers/ManageController.cs::ManageController::ExternalLogins",
+   "src/Web/ViewModels/Manage/ExternalLoginsViewModel.cs::ExternalLoginsViewModel"
+  ],
+  [
+   "src/Web/Controllers/ManageController.cs",
+   [
+    327
+   ],
+   "src/Web/Controllers/ManageController.cs::ManageController::TwoFactorAuthentication",
+   "src/Web/ViewModels/Manage/TwoFactorAuthenticationViewModel.cs::TwoFactorAuthenticationViewModel"
+  ],
+  [
+   "src/Web/Controllers/ManageController.cs",
+   [
+    398
+   ],
+   "src/Web/Controllers/ManageController.cs::ManageController::ShowRecoveryCodes",
+   "src/Web/ViewModels/Manage/ShowRecoveryCodesViewModel.cs::ShowRecoveryCodesViewModel"
+  ],
+  [
+   "src/Web/Controllers/ManageController.cs",
+   [
+    481
+   ],
+   "src/Web/Controllers/ManageController.cs::ManageController::GenerateRecoveryCodes",
+   "src/Web/ViewModels/Manage/ShowRecoveryCodesViewModel.cs::ShowRecoveryCodesViewModel"
+  ],
+  [
+   "src/Web/Controllers/UserController.cs",
+   [
+    67
+   ],
+   "src/Web/Controllers/UserController.cs::UserController::CreateUserInfo",
+   "src/BlazorShared/Authorization/UserInfo.cs::UserInfo"
+  ],
+  [
+   "src/Web/Features/MyOrders/GetMyOrdersHandler.cs",
+   [
+    24
+   ],
+   "src/Web/Features/MyOrders/GetMyOrdersHandler.cs::GetMyOrdersHandler::Handle",
+   "src/Web/ViewModels/OrderViewModel.cs::OrderViewModel"
+  ],
+  [
+   "src/Web/Features/OrderDetails/GetOrderDetailsHandler.cs",
+   [
+    29
+   ],
+   "src/Web/Features/OrderDetails/GetOrderDetailsHandler.cs::GetOrderDetailsHandler::Handle",
+   "src/Web/ViewModels/OrderDetailViewModel.cs::OrderDetailViewModel"
+  ],
+  [
+   "src/Web/Features/OrderDetails/GetOrderDetailsHandler.cs",
+   [
+    32
+   ],
+   "src/Web/Features/OrderDetails/GetOrderDetailsHandler.cs::GetOrderDetailsHandler::Handle",
+   "src/Web/ViewModels/OrderItemViewModel.cs::OrderItemViewModel"
+  ],
+  [
+   "src/Web/Pages/Shared/Components/BasketComponent/Basket.cs",
+   [
+    26
+   ],
+   "src/Web/Pages/Shared/Components/BasketComponent/Basket.cs::Basket::InvokeAsync",
+   "src/Web/ViewModels/BasketComponentViewModel.cs::BasketComponentViewModel"
+  ],
+  [
+   "src/Web/Services/BasketViewModelService.cs",
+   [
+    62
+   ],
+   "src/Web/Services/BasketViewModelService.cs::BasketViewModelService::GetBasketItems",
+   "src/Web/Pages/Basket/BasketItemViewModel.cs::BasketItemViewModel"
+  ],
+  [
+   "tests/UnitTests/ApplicationCore/Extensions/JsonExtensions.cs",
+   [
+    10
+   ],
+   "tests/UnitTests/ApplicationCore/Extensions/JsonExtensions.cs::JsonExtensions::CorrectlySerializesAndDeserializesObject",
+   "tests/UnitTests/ApplicationCore/Extensions/TestParent.cs::TestParent"
+  ],
+  [
+   "tests/UnitTests/ApplicationCore/Extensions/JsonExtensions.cs",
+   [
+    33
+   ],
+   "tests/UnitTests/ApplicationCore/Extensions/JsonExtensions.cs::JsonExtensions::CorrectlyDeserializesJson",
+   "tests/UnitTests/ApplicationCore/Extensions/TestParent.cs::TestParent"
+  ]
+ ]
+}

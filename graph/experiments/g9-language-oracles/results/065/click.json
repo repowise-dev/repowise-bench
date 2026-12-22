@@ -1,0 +1,59 @@
+{
+ "version": "a2e8d881d1",
+ "repo": "click",
+ "oracle": "python/click/oracle_jedi_v2.jsonl",
+ "rows": {
+  "raw": {
+   "edges_in_scope": 2079,
+   "oracle_edges": 2246,
+   "matched": 1679,
+   "contradicted": 71,
+   "unjudged": 329,
+   "precision": 0.9594,
+   "recall": 0.7476,
+   "precision_ci": [
+    0.9491,
+    0.9677
+   ],
+   "recall_ci": [
+    0.7292,
+    0.7651
+   ]
+  },
+  "sites": {
+   "edges_in_scope": 2077,
+   "oracle_edges": 2246,
+   "matched": 1677,
+   "contradicted": 71,
+   "unjudged": 329,
+   "precision": 0.9594,
+   "recall": 0.7467,
+   "precision_ci": [
+    0.9491,
+    0.9677
+   ],
+   "recall_ci": [
+    0.7283,
+    0.7642
+   ]
+  }
+ },
+ "sites_dropped_examples": [
+  [
+   "src/click/utils.py",
+   [
+    158
+   ],
+   "src/click/utils.py::_LazyFile::__getattr__",
+   "src/click/utils.py::_LazyFile::open"
+  ],
+  [
+   "src/click/utils.py",
+   [
+    207
+   ],
+   "src/click/utils.py::_LazyFile::__iter__",
+   "src/click/utils.py::_LazyFile::open"
+  ]
+ ]
+}

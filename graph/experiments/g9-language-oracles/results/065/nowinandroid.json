@@ -1,0 +1,141 @@
+{
+ "version": "a2e8d881d1",
+ "repo": "nowinandroid",
+ "oracle": "kotlin/nowinandroid/oracle.jsonl",
+ "rows": {
+  "raw": {
+   "edges_in_scope": 573,
+   "oracle_edges": 643,
+   "matched": 519,
+   "contradicted": 18,
+   "unjudged": 36,
+   "precision": 0.9665,
+   "recall": 0.8072,
+   "precision_ci": [
+    0.9476,
+    0.9787
+   ],
+   "recall_ci": [
+    0.7749,
+    0.8358
+   ]
+  },
+  "sites": {
+   "edges_in_scope": 568,
+   "oracle_edges": 643,
+   "matched": 514,
+   "contradicted": 18,
+   "unjudged": 36,
+   "precision": 0.9662,
+   "recall": 0.7994,
+   "precision_ci": [
+    0.9472,
+    0.9785
+   ],
+   "recall_ci": [
+    0.7667,
+    0.8285
+   ]
+  },
+  "ctor": {
+   "edges_in_scope": 573,
+   "oracle_edges": 643,
+   "matched": 525,
+   "contradicted": 13,
+   "unjudged": 35,
+   "precision": 0.9758,
+   "recall": 0.8165,
+   "precision_ci": [
+    0.9591,
+    0.9858
+   ],
+   "recall_ci": [
+    0.7847,
+    0.8445
+   ]
+  },
+  "sites+ctor": {
+   "edges_in_scope": 568,
+   "oracle_edges": 643,
+   "matched": 520,
+   "contradicted": 13,
+   "unjudged": 35,
+   "precision": 0.9756,
+   "recall": 0.8087,
+   "precision_ci": [
+    0.9587,
+    0.9857
+   ],
+   "recall_ci": [
+    0.7765,
+    0.8372
+   ]
+  }
+ },
+ "sites_dropped_examples": [
+  [
+   "app/src/main/kotlin/com/google/samples/apps/nowinandroid/NiaApplication.kt",
+   [
+    48
+   ],
+   "app/src/main/kotlin/com/google/samples/apps/nowinandroid/NiaApplication.kt::NiaApplication::onCreate",
+   "app/src/main/kotlin/com/google/samples/apps/nowinandroid/util/ProfileVerifierLogger.kt::ProfileVerifierLogger::invoke"
+  ],
+  [
+   "core/domain/src/test/kotlin/com/google/samples/apps/nowinandroid/core/domain/GetFollowableTopicsUseCaseTest.kt",
+   [
+    47
+   ],
+   "core/domain/src/test/kotlin/com/google/samples/apps/nowinandroid/core/domain/GetFollowableTopicsUseCaseTest.kt::GetFollowableTopicsUseCaseTest::whenNoParams_followableTopicsAreReturnedWithNoSorting",
+   "core/domain/src/main/kotlin/com/google/samples/apps/nowinandroid/core/domain/GetFollowableTopicsUseCase.kt::GetFollowableTopicsUseCase::invoke"
+  ],
+  [
+   "core/domain/src/test/kotlin/com/google/samples/apps/nowinandroid/core/domain/GetFollowableTopicsUseCaseTest.kt",
+   [
+    67
+   ],
+   "core/domain/src/test/kotlin/com/google/samples/apps/nowinandroid/core/domain/GetFollowableTopicsUseCaseTest.kt::GetFollowableTopicsUseCaseTest::whenSortOrderIsByName_topicsSortedByNameAreReturned",
+   "core/domain/src/main/kotlin/com/google/samples/apps/nowinandroid/core/domain/GetFollowableTopicsUseCase.kt::GetFollowableTopicsUseCase::invoke"
+  ],
+  [
+   "feature/foryou/impl/src/main/kotlin/com/google/samples/apps/nowinandroid/feature/foryou/impl/ForYouViewModel.kt",
+   [
+    98
+   ],
+   "feature/foryou/impl/src/main/kotlin/com/google/samples/apps/nowinandroid/feature/foryou/impl/ForYouViewModel.kt::ForYouViewModel::onboardingUiState",
+   "core/domain/src/main/kotlin/com/google/samples/apps/nowinandroid/core/domain/GetFollowableTopicsUseCase.kt::GetFollowableTopicsUseCase::invoke"
+  ],
+  [
+   "feature/interests/impl/src/main/kotlin/com/google/samples/apps/nowinandroid/feature/interests/impl/InterestsViewModel.kt",
+   [
+    58
+   ],
+   "feature/interests/impl/src/main/kotlin/com/google/samples/apps/nowinandroid/feature/interests/impl/InterestsViewModel.kt::InterestsViewModel::uiState",
+   "core/domain/src/main/kotlin/com/google/samples/apps/nowinandroid/core/domain/GetFollowableTopicsUseCase.kt::GetFollowableTopicsUseCase::invoke"
+  ],
+  [
+   "feature/search/impl/src/main/kotlin/com/google/samples/apps/nowinandroid/feature/search/impl/SearchViewModel.kt",
+   [
+    65
+   ],
+   "feature/search/impl/src/main/kotlin/com/google/samples/apps/nowinandroid/feature/search/impl/SearchViewModel.kt::SearchViewModel::searchResultUiState",
+   "core/domain/src/main/kotlin/com/google/samples/apps/nowinandroid/core/domain/GetSearchContentsUseCase.kt::GetSearchContentsUseCase::invoke"
+  ],
+  [
+   "feature/search/impl/src/main/kotlin/com/google/samples/apps/nowinandroid/feature/search/impl/SearchViewModel.kt",
+   [
+    85
+   ],
+   "feature/search/impl/src/main/kotlin/com/google/samples/apps/nowinandroid/feature/search/impl/SearchViewModel.kt::SearchViewModel::recentSearchQueriesUiState",
+   "core/domain/src/main/kotlin/com/google/samples/apps/nowinandroid/core/domain/GetRecentSearchQueriesUseCase.kt::GetRecentSearchQueriesUseCase::invoke"
+  ],
+  [
+   "feature/search/impl/src/test/kotlin/com/google/samples/apps/nowinandroid/feature/search/impl/SearchViewModelTest.kt",
+   [
+    130
+   ],
+   "feature/search/impl/src/test/kotlin/com/google/samples/apps/nowinandroid/feature/search/impl/SearchViewModelTest.kt::SearchViewModelTest::emptySearchText_isNotAddedToRecentSearches",
+   "core/domain/src/main/kotlin/com/google/samples/apps/nowinandroid/core/domain/GetRecentSearchQueriesUseCase.kt::GetRecentSearchQueriesUseCase::invoke"
+  ]
+ ]
+}

@@ -10,7 +10,125 @@ the same experiment.
 The bars for public wording were fixed before any number existed, in
 [`PREREGISTRATION.md`](PREREGISTRATION.md).
 
-## Result
+## Repowise 0.65 (December 2026)
+
+38 repositories in 10 languages, at the pins below, scored with `score.py`
+against the same answer keys as the published table. Per-repository files and
+the full table: [`results/065/`](results/065/) ([`TABLE.md`](results/065/TABLE.md)).
+
+- Median precision **0.963**, median recall **0.840**.
+- Go, TypeScript, Dart, C and Python: precision 0.942 to 1.000.
+- Java: 0.901 to 1.000.
+- Kotlin, C#, C++ and Rust: 0.887 to 0.978.
+
+### Two grading rules
+
+Each is a `score.py` flag for the repowise arm.
+
+- **`--ctor-at-class`** (Kotlin, Dart). A constructor counts at its class. The
+  Kotlin and Dart answer keys key every constructor, and every call inside one,
+  to the class's line. Repowise records a constructor as a method of its class,
+  so this flag reads it the same way, on the caller and the callee side.
+- **`--graded-sites <sites.json>`** (Rust, C#). A call at a site the answer key
+  does not examine is not graded. The keys take their call sites from
+  repowise's tree-sitter query at the build they were made with. Repowise 0.65
+  also reads calls inside Rust macro arguments (`assert_eq!(f(x), ..)`) and C#
+  object initializers (`new X { }`). Those edges have no answer in the key.
+  `sites.py`, run with the key's build on the path, lists the sites the key
+  examined, and the flag keeps an edge only if one of its call lines holds a
+  call to that callee's name there. An edge with no recorded call line is
+  kept. It removes edges and never changes a graded
+  one: matched counts are the same with and without it in every Rust and C#
+  cell.
+
+`--unjudged-edges` takes the `<oracle>.unjudged.txt` file written beside some
+answer keys: (caller, callee) pairs the indexer left unresolved. They are
+removed from the answer key and from repowise's edges alike.
+
+Each file in `results/065/` also carries the raw score (neither rule), and
+`TABLE.md` prints raw precision beside the graded one.
+
+### Check on the published builds
+
+Both rules change nothing on the builds the published rows came from, so the
+published numbers reproduce exactly with them on:
+
+| Cell | Build | Strict, no flag | With the rule | Published |
+|---|---|---|---|---|
+| dart_style | `34e92457d` (0.59.0) | 2,236 matched / 4 contradicted | 2,236 / 4 (`--ctor-at-class`) | 0.998 / 0.870 |
+| okio | `34e92457d` (0.59.0) | 960 / 106 | 960 / 106 (`--ctor-at-class`) | 0.901 / 0.654 |
+| fd | `34e92457d` (0.59.0) | 154 / 14 | 154 / 14 (`--graded-sites`) | 0.917 / 0.661 |
+| ripgrep | `34e92457d` (0.59.0) | 2,495 / 396 | 2,495 / 396 (`--graded-sites`) | 0.863 / 0.546 |
+| AutoMapper | `2aedb11a23` (0.62.0) | 1,310 / 171 | 1,310 / 171 (`--graded-sites`) | 0.885 / 0.429 |
+
+On the 0.65 build (`a2e8d881d1`), `score.py` with these flags gives the
+graded rows in `results/065/` edge for edge (checked on dart_style, okio, fd,
+ripgrep and AutoMapper, with `sites.py` run on the answer key's build).
+
+### Commands
+
+In an interpreter with the repowise build under test installed (this branch
+carries the `resolve_file` arity fix in `graph/lib/ours.py`):
+
+```
+# strict (Go, TypeScript, Python, C, C++, Java)
+python score.py --oracle <oracle.jsonl> --repo <repo> --repo-name <name> \
+    --arms repowise --unjudged-edges <oracle.jsonl.unjudged.txt, if present> --out <score.json>
+# Kotlin, Dart
+python score.py ... --ctor-at-class
+# Rust, C#: list the sites with the build the key was made with, then score
+PYTHONPATH=<key-era repowise>/packages/core/src python sites.py <repo> sites.json
+python score.py ... --graded-sites sites.json
+```
+
+Answer-key builds: 0.59.0 (`34e92457d`) for Go, Dart, Python, Java, Kotlin and
+Rust, 0.62.0 (`2aedb11a23`) for C, C++ and C#. TypeScript uses G4's `tsc`
+oracle through `compare.py`.
+
+### Pins
+
+| Repository | Tag | Commit |
+|---|---|---|
+| gitleaks/gitleaks | (main) | `8ad8470035d31a209322c580153b45c18e21b980` |
+| yuin/goldmark | v2.1.6 | `a8d4ee5a0bd7d5493fdd1e339b4e75df92f8684c` |
+| colinhacks/zod | (main) | `bbc68f990c7e6a5e3f506c56fb04bd0279b9c9b5` |
+| honojs/hono | v4.12.27 | `97c6fe1f12298c715eb7b2da65b4b6e0d81682bb` |
+| dart-lang/dart_style | v3.1.13 | `66132b7b68f104946ae760c71d4adcfe7bd439d1` |
+| encode/httpx | 0.28.1 | `26d48e0634e6ee9cdc0533996db289ce4b430177` |
+| pallets/click | 8.5.0 | `8b19813f2bfca99f1018a587a8cf54fc959f2e5d` |
+| python-attrs/attrs | 26.1.0 | `7bfc49e9b22d5ba25b6e429524c3d49fee27cb36` |
+| fastapi/typer | 0.27.2 | `99eb220df7c69a0f14a0b69214042677e0760b9d` |
+| sqlalchemy/alembic | rel_1_17_1 | `e0c6e652f43aa225494c552ed54fbd449ad4ba79` |
+| redis/redis | 8.10.2 | `498ecd0d6d007db11ddb3aea9428552598a78622` |
+| git/git | v2.56.0 | `a018953688f1b10bddf91bff8747068f5f4746a4` |
+| fmtlib/fmt | 12.2.0 | `1be298e1bd68957e4cd352e1f676f00e07dcfb57` |
+| ninja-build/ninja | v1.13.2 | `3441b633c2fe2c494e958780ba0f4227b1327634` |
+| google/leveldb | v1.20 | `a53934a3ae1244679f812d998a4f16f2c7f309a6` |
+| recastnavigation/recastnavigation | v1.6.0 | `6dc1667f580357e8a2154c28b7867bea7e8ad3a7` |
+| jrouwe/JoltPhysics | v5.7.0 | `cf16769bb0ede9c45d57d06068ff0689e9702f5c` |
+| jbeder/yaml-cpp | yaml-cpp-0.9.0 | `56e3bb550c91fd7005566f19c079cb7a503223cf` |
+| open-source-parsers/jsoncpp | 1.9.6 | `89e2973c754a9c02a49974d839779b151e95afd6` |
+| SFML/SFML | 3.1.0 | `8835b6b955c96fa1ad1278a8dae6f05c4143effc` |
+| jhy/jsoup | jsoup-1.23.2 | `fbc7775c462f5b023d8db54c9a73d7ec17d53300` |
+| google/gson | gson-parent-2.14.0 | `3ff35d6269894901ab8006258395aafc4b9765cd` |
+| eclipse-hawkbit/hawkbit | 1.1.0 | `dd342705d46e07e8eb986a79808c7c67eeca9321` |
+| spring-petclinic/spring-petclinic-rest | (main) | `afc8fc1d3b8ec8de69414482b3bd70a1da78cb95` |
+| square/javapoet | javapoet-1.13.0 | `714e05ca60179285746604452324262b126dcb2d` |
+| FasterXML/jackson-core | jackson-core-2.18.11 | `bdda1b30e48cd70cba77205a67520f3d944a4407` |
+| JodaOrg/joda-time | v2.15.0 | `5ffcf3c2bce34c95207ef2746229a40a932afeee` |
+| android/nowinandroid | (main) | `a49ed253d75e61a2b6ab80a8da677b57437b08eb` |
+| ktorio/ktor-samples | (main) | `1c9df7cf102d638eadaf545fcce4c0ec5ccad334` |
+| square/okio | parent-3.18.2 | `9403a094ac98d5a6ba8bad4ec3301399796fad67` |
+| FluentValidation/FluentValidation | 12.1.0 | `b960f42b6065d1aeecddb0c747e532b1842a96ef` |
+| App-vNext/Polly | 8.8.0 | `9ad5ae9b4ff9beb4321b0762249ce173b984f817` |
+| dotnet-architecture/eShopOnWeb | (main) | `4da8212117e87d808d4bbc7da6286fd2147ce606` |
+| AutoMapper/AutoMapper | v14.0.0 | `bf76a5819e1bad7af7db5382bf0f3a0178048a15` |
+| dotnet-state-machine/stateless | v5.21.0 | `56bc787b89bcba368abfc0ea377ad20fad66b233` |
+| sharkdp/fd | v10.5.0 | `4f81778774463bf414a184cbe6d5219ad2229646` |
+| BurntSushi/ripgrep | 15.2.0 | `e89fff89ac9af12e8d4ce9d5fd07beb408ca730f` |
+| casey/just | 1.58.0 | `7f4ef81bd6a93faa2b28430912c8e9ab0e3dd29a` |
+
+## Result (0.54.0)
 
 Repowise at `c00e5b0c2` (0.54.0; no call-graph code changed between the release
 tag and that commit). Strict scores are primary. 95% Wilson intervals.
