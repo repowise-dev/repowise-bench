@@ -259,9 +259,9 @@ def build_graph(repo_path: Path | str) -> BuiltGraph:
     original_resolve_file = cr.CallResolver.resolve_file
 
     def _observing_resolve_file(
-        self: cr.CallResolver, file_path: str, calls: list[CallSite]
+        self: cr.CallResolver, file_path: str, calls: list[CallSite], *rest: Any
     ) -> list[Any]:
-        resolved = original_resolve_file(self, file_path, calls)
+        resolved = original_resolve_file(self, file_path, calls, *rest)
         # Only the true "calls" invocation is recorded — see module docstring
         # for why identity against parsed_files[...].calls is what tells it
         # apart from the "references" invocation, which reuses this same
