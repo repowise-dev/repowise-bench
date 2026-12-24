@@ -55,7 +55,7 @@ recomputed here. `recompute.py` lists them.
 | `baseline` | The benchmark's own baseline config, no MCP server |
 | `keyless` | A free index, the `CLAUDE.md` that `repowise init` writes, and a prompt that says to call repowise first. The full source stays in place |
 | `docs` | The same, plus written docs and semantic search. 9 tasks |
-| `keyless_grep_first` | The keyless index with an earlier prompt that prefers grep for exact names. 2 tasks |
+| `keyless_grep_first` | The keyless index with an earlier prompt that prefers grep for exact names. 4 trials on 2 tasks, left out of every table |
 
 The docs run reused the baseline and keyless trials of the 31-task run.
 

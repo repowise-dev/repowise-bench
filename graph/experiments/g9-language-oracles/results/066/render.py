@@ -42,6 +42,9 @@ def render(rows):
     fixed = {lang: [r for r in rows if r["language"] == lang and r["set"] == "fixed"] for lang in NAMES}
     for lang, group in fixed.items():
         repos = len({r["repository"] for r in group})
+        # One repository can be scored under two build setups. Each is a row in the figures, as published.
+        if len(group) != repos:
+            repos = f"{repos} ({len(group)} builds)"
         out.append(f"| {NAMES[lang]} | {group[0]['answer_key']} | {repos} | " + " | ".join(f"{v:.4f}" for v in summary(group)) + " |")
     for kind, title in (("fixed", "Fixed repositories"), ("held out", "Held-out repositories")):
         out += ["", f"## {title}", "",

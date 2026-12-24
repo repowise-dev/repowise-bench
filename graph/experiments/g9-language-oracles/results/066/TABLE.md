@@ -16,7 +16,7 @@ Written by `render.py` from `counts.csv`. Do not edit by hand.
 | C | clang | 3 | 0.9856 | 0.9506 | 0.9891 | 0.9626 |
 | Rust | rust-analyzer | 3 | 0.9876 | 0.9758 | 0.9914 | 0.9688 |
 | Java | javac (scip-java) | 7 | 0.9789 | 0.9243 | 0.9795 | 0.9083 |
-| C++ | clang | 8 | 0.9663 | 0.8290 | 0.9556 | 0.7900 |
+| C++ | clang | 8 (9 builds) | 0.9663 | 0.8290 | 0.9556 | 0.7900 |
 
 ## Fixed repositories
 

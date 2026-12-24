@@ -17,8 +17,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 MARGIN = -0.05
-# Two-sided 95% t values by degrees of freedom, rounded as in the original report.
-T95 = {3: 3.18, 4: 2.78, 6: 2.45, 7: 2.36, 8: 2.31, 24: 2.06, 29: 2.05, 30: 2.0}
+# Two-sided 95% t values by degrees of freedom. The original report used 2.0 for 30.
+T95 = {3: 3.18, 4: 2.78, 6: 2.45, 7: 2.36, 8: 2.31, 24: 2.06, 29: 2.045, 30: 2.042}
 METRICS = [
     ("shell_searches", "Shell searches (grep, find, ls)"),
     ("read_calls", "Read calls"),

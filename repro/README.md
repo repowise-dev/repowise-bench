@@ -8,7 +8,7 @@ have [no data here](#figures-with-no-data-here), and those are listed too.
 
 Raw output is kept in git, including runs we later threw out. Two things are left
 out: 49 MB of agent stdout logs that nothing is graded against, and the
-CodeScaleBench transcripts, which were not kept.
+CodeScaleBench transcripts, which were not kept (the per-trial metrics are here).
 
 ## Where each claim's data is
 
@@ -44,7 +44,7 @@ run, the call graph comparison or the defect study.
 | Distill on `npm ci` (99.5%) and `terraform plan` (80.2%) | The captured output. Each is one capture |
 | ClickHouse graph size, and lines of code and disk size for the large repositories | The saved output |
 | Dart `pub` and Apex in the 0.65 call graph table | The saved counts |
-| CodeScaleBench turns, total tool calls and output tokens for the written-docs arm | Kept for only some trials. `recompute.py` names each one |
+| CodeScaleBench turns, total tool calls and output tokens for the written-docs arm | The counts for most trials: they were in the transcripts. `recompute.py` lists the 21 figures this affects |
 
 Until a run is published here, treat these as our word.
 

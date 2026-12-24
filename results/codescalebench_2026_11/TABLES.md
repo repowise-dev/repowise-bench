@@ -14,11 +14,11 @@ Written by `recompute.py --write` from `data/trials.csv`. Do not edit by hand.
 | Cost, API-equivalent $ | $0.303 | $0.271 | -10% | -9% [-21%, +5%] | 22 of 31 |
 | Tool calls, repowise included | not kept per trial | | | | |
 | Turns | not kept per trial | | | | |
-| Agent wall time, s | 140 | 150 | +7% | +8% [0%, +17%] | 11 of 31 |
+| Agent wall time, s | 140 | 150 | +7% | +8% [-1%, +17%] | 11 of 31 |
 | Cost per correct point | $0.361 | $0.318 | -12% | | 20 of 31 |
 
-- Score, grader fixed: 0.839 to 0.829, paired change -0.010 [-0.068, +0.049]. Non-inferior at -0.05: not shown.
-- Score, raw: 0.778 to 0.771, paired change -0.007 [-0.065, +0.052]. Non-inferior at -0.05: not shown.
+- Score, grader fixed: 0.839 to 0.829, paired change -0.010 [-0.070, +0.050]. Non-inferior at -0.05: not shown.
+- Score, raw: 0.778 to 0.771, paired change -0.007 [-0.067, +0.053]. Non-inferior at -0.05: not shown.
 
 ## 9 heavy tasks: baseline, then keyless index
 

@@ -25,7 +25,7 @@ def test_codescalebench_tables_and_published_figures():
     assert recompute.tables(means, heavy, comps) == (ROOT / folder / "TABLES.md").read_text(encoding="utf-8")
 
     ok, bad, gaps = recompute.check(comps)
-    assert (len(ok), len(gaps)) == (125, 21)
-    # Known and stated in RESULTS.md: the published time interval was a percent off at each end.
-    assert len(bad) == 2
-    assert all(b.startswith("31_keyless_vs_baseline agent_seconds geo_") for b in bad), bad
+    assert (len(ok), len(gaps)) == (124, 21)
+    # Known and stated in RESULTS.md: three interval ends over 31 tasks, from a rounded t value.
+    assert len(bad) == 3
+    assert all(b.startswith("31_keyless_vs_baseline ") for b in bad), bad
