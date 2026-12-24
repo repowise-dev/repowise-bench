@@ -645,24 +645,68 @@ def index_embedding_proof(arm: Arm, tree: Path) -> dict:
     INDEX, it is answerable in one line, and the answer is a number: MockEmbedder
     writes 8 dimensions and a real embedder writes hundreds. An index reading 8
     is not a measurement of repowise and must not be graded as one.
+
+    Since repowise 0.63 the vectors live in a numpy store whose
+    `vectors/manifest.json` records the width, so that is read first. Reading
+    only `lancedb/` returned None for every current index, and the gate let a
+    mock-embedded one through. `lancedb/` is still read for pre-0.63 indexes.
+    `index_vector_store` says which store answered.
     """
     if not arm.name.startswith("repowise"):
         return {}
-    lance = tree / ".repowise" / "lancedb"
+    return repowise_vector_proof(tree / ".repowise")
+
+
+def repowise_vector_proof(repowise_dir: Path) -> dict:
+    """Vector width, store and embedder of one `.repowise/` directory."""
+    manifest = _read_json_dict(repowise_dir / "vectors" / "manifest.json")
+    if manifest is not None:
+        # repowise's own rule (`read_recorded_vector_dim`): a store with no
+        # segments holds no vectors, whatever `dim` says.
+        dim = manifest.get("dim")
+        if not manifest.get("segments") or not isinstance(dim, int) \
+                or isinstance(dim, bool) or dim <= 0:
+            dim = None
+        embedder = manifest.get("embedder")
+        return {"index_vector_dim": dim,
+                "index_embedder_mock": None if dim is None else dim <= 16,
+                "index_vector_store": "numpy",
+                "index_embedder": embedder if isinstance(embedder, str) else None}
+
+    lance = repowise_dir / "lancedb"
     if not lance.exists():
-        return {"index_vector_dim": None, "index_embedder_mock": None}
+        return {"index_vector_dim": None, "index_embedder_mock": None,
+                "index_vector_store": None}
+    legacy = {"index_vector_store": "lancedb"}
+    # LanceDB-era repowise wrote the width beside the table as plain text, which
+    # answers without lancedb installed.
+    try:
+        dim = int((lance / "wiki_pages.vector_dim").read_text(encoding="ascii").strip())
+    except (OSError, ValueError):
+        dim = 0
+    if dim > 0:
+        return {"index_vector_dim": dim, "index_embedder_mock": dim <= 16, **legacy}
     try:
         import lancedb
         db = lancedb.connect(str(lance))
         names = list(db.table_names())
         if not names:
-            return {"index_vector_dim": None, "index_embedder_mock": None}
+            return {"index_vector_dim": None, "index_embedder_mock": None, **legacy}
         table = db.open_table(names[0])
         f = next(x for x in table.schema if x.name == "vector")
         dim = int(f.type.list_size)
     except Exception as exc:  # noqa: BLE001
-        return {"index_vector_dim": None, "index_embedder_probe_error": repr(exc)}
-    return {"index_vector_dim": dim, "index_embedder_mock": dim <= 16}
+        return {"index_vector_dim": None,
+                "index_embedder_probe_error": repr(exc), **legacy}
+    return {"index_vector_dim": dim, "index_embedder_mock": dim <= 16, **legacy}
+
+
+def _read_json_dict(path: Path) -> Optional[dict]:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return data if isinstance(data, dict) else None
 
 
 # ---------------------------------------------------------------------------
