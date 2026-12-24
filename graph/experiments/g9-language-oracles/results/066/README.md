@@ -24,7 +24,7 @@ held out for 0.65 and are not any more. **Held-out** repositories were not used 
 - **Four published rows use a pooled figure, not a median.** C and C++ are pooled in both columns. Python's 0.996 is its pooled precision, and its median is 0.998. PHP is one repository.
 - **Two published rows are from a slightly earlier build or key.** Go was published as 1.000 / 0.973 and is 0.999 / 0.975 here. C# recall was published as 0.985 and is 0.989 here.
 - **Dart is not in the published table.** It is 0.994 / 0.868, with fvm at 0.643 recall.
-- **Jolt counts twice in the C++ pool**, once for each way its build was set up.
+- **Jolt counts twice in the C++ pool**, once for each way its build was set up. The published row is 0.956 / 0.790. Counted once it is 0.967 / 0.822 or 0.951 / 0.791, depending on the setup.
 - **Builds differ.** The fixed rows are from `95e407ee81`, except TypeScript, which is from `d13410db38`. The first differs from merged main (`c3c2df029c`) by seven lines in one parser file, the second by none. Held-out rows were scored once on the build that finished that language. The build is in the last column.
 
 ## What went against us
