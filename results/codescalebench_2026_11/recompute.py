@@ -96,6 +96,7 @@ def compare(means, base, arm, tasks):
         "lower": sum(
             means[t, arm]["_cost"] / means[t, arm]["_points"] < means[t, base]["_cost"] / means[t, base]["_points"]
             for t in tasks
+            if means[t, arm]["_points"] and means[t, base]["_points"]
         ),
     }
     return out

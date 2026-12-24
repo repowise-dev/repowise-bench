@@ -51,9 +51,13 @@ ccx-onboard-search-213 (-56%). For a typical task, use the 31-task run.
 
 ## Against the published figures
 
-`recompute.py` matches every published figure it can rebuild, except three interval ends over 31
-tasks. The original report used a t value of 2.0 where the exact one is 2.042, so its score intervals
-were about 2% too narrow. No conclusion changes.
+Five interval ends over 31 tasks differ from the published ones. `recompute.py` reports three of
+them, because the other two are within its rounding allowance. No conclusion changes.
+
+- **The four score ends:** the original report used a t value of 2.0 where the exact one is 2.042, so
+  its intervals were about 2% too narrow.
+- **The upper end for time:** published as +18%, and it comes out as +17.4%. The t value does not
+  explain this one, and we did not find the cause.
 
 | 31 tasks | Published | Recomputed |
 |---|---|---|

@@ -25,6 +25,8 @@ scored again on 3 October 2026 (`4fccb31ec`), against the same answer keys. The 
 
 The claim below still holds in all seven cells. Repowise is now also the most precise on both syft cells, and
 leads recall on gitleaks without tests. Scores with their buckets: [`main-2026-10-03/`](main-2026-10-03/).
+In the Go files there, `roots` lists the main packages and `root_count` counts their `main` and `init` functions, so
+it is twice the number listed. With tests on, Go loads some packages a second time, so a few are listed twice.
 0.65 scores for zod and hono: [G9](../g9-language-oracles/results/065/TABLE.md).
 
 ## Why this experiment exists

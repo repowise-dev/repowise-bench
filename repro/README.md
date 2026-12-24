@@ -44,7 +44,7 @@ run, the call graph comparison or the defect study.
 | Distill on `npm ci` (99.5%) and `terraform plan` (80.2%) | The captured output. Each is one capture |
 | ClickHouse graph size, and lines of code and disk size for the large repositories | The saved output |
 | Dart `pub` and Apex in the 0.65 call graph table | The saved counts |
-| CodeScaleBench turns, total tool calls and output tokens for the written-docs arm | The counts for most trials: they were in the transcripts. `recompute.py` lists the 21 figures this affects |
+| CodeScaleBench turns and total tool calls for every arm, and output tokens for the written-docs arm | The counts for most trials: they were in the transcripts. `recompute.py` lists the 21 figures this affects |
 
 Until a run is published here, treat these as our word.
 

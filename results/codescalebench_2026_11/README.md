@@ -36,8 +36,8 @@ It needs Python 3.10 or later and nothing else. It rebuilds the tables from
 - **Task prompts and graders.** Read them
   [upstream](https://github.com/sourcegraph/CodeScaleBench/tree/21f6e82f0c7f53a1998662248ee5a117505e9b3f/benchmarks/csb/understand).
 
-So 21 published figures, on turns, total tool calls and docs-arm output tokens, cannot be
-recomputed here. `recompute.py` lists them.
+So 21 published figures cannot be recomputed here: turns and total tool calls for all three arms, and
+output tokens for the docs arm. `recompute.py` lists them.
 
 ## Setup
 
