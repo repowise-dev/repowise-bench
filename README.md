@@ -7,11 +7,9 @@ scripts included, and the rows we lose printed beside the rows we win.
 **Arrived from
 [docs/BENCHMARKS.md](https://github.com/repowise-dev/repowise/blob/main/docs/BENCHMARKS.md)?**
 That page is the summary: every headline with its sample size, its test and its
-caveats. This repository is the layer underneath it, so start with
-[graph/](graph/README.md) for call-graph correctness,
-[head-to-head/](head-to-head/) for retrieval and the agent loop,
-[health-defect/](health-defect/) for defect prediction, and
-[repro/](repro/README.md) if you want to rerun a specific claim.
+caveats. This repository is the layer underneath it. To check one claim, open
+**[repro/README.md](repro/README.md)**: it lists every claim with the folder its data is in, and says
+which figures have no data here.
 
 [![GitHub stars](https://img.shields.io/github/stars/repowise-dev/repowise?style=flat)](https://github.com/repowise-dev/repowise)
 [![License](https://img.shields.io/github/license/repowise-dev/repowise)](https://github.com/repowise-dev/repowise/blob/main/LICENSE)
@@ -73,13 +71,16 @@ them exists because something above got past its predecessor.
 | What | Against | Result | Where |
 |---|---|---|---|
 | Finding the files a fix touches | CodeGraph, Graphify, code-review-graph, cocoindex | **we win**, 0.876 vs 0.610, n=42 sealed, p=0.00004 | [§1](#1-head-to-head-against-the-agent-context-field) · [head-to-head/](head-to-head/README.md) |
-| Work saved in a real agent loop | the same field plus Serena and a bare agent | **we win**, -31.6% output tokens, n=43, p<0.0001, on all three agent harnesses tried | [§2](#2-work-saved-in-a-real-agent-loop) |
+| Work saved in a real agent loop | the same field plus Serena and a bare agent | **we win**, -31.6% output tokens, 44 questions, p<0.0001, on all three agent harnesses tried | [§2](#2-work-saved-in-a-real-agent-loop) |
+| Explaining large codebases, CodeScaleBench | the same agent without repowise | **53% fewer input tokens, 33% lower cost** on 9 heavy tasks, six of them picked for large savings. **20% and 10%** on all 31 tasks, and 7% slower | [results/codescalebench_2026_11/](results/codescalebench_2026_11/RESULTS.md) |
 | Does the health score predict real bugs | CodeScene | **we win** on recall, effort-aware ranking and defect density, p=0.003 | [§3](#3-does-the-health-score-predict-real-bugs) |
 | Cross-function performance bugs | clippy, ruff PERF, ESLint, golangci-lint | **0 linter hits vs 557 findings** | [§4](#4-performance-bugs-a-file-local-linter-cannot-see) |
-| Loading one commit's context | naive file reads, `git diff` | 393 tokens vs 13,984, **35.6x** pooled | [§5](#5-the-easy-number-loading-one-commits-context) |
+| Loading one commit's context | reading the changed files, `git diff` | 2,586 tokens vs 13,984 for the files, **5.4x** less. The diff alone is 1,412 | [§5](#5-the-easy-number-loading-one-commits-context) |
 | Indexing time | CodeGraph, Graphify, code-review-graph | **we lose**, about 22x slower | [§6](#6-indexing-time-the-row-we-lose) |
-| Are the call graph's edges true | CodeGraph, codebase-memory-mcp | **we win** on precision against the Go compiler, most precise in all 5 cells | [§7](#7-is-the-call-graph-correct) · [graph/](graph/README.md) |
-| Does the call graph find every edge | the same two | **we lose**, on both coverage and oracle recall | [§7](#7-is-the-call-graph-correct) |
+| Are the call graph's edges true | CodeGraph, codebase-memory-mcp, Graphify, code-review-graph | **In all 7 Go and TypeScript cells, no tool that finds as much gets more of it right.** We are not the most precise in every cell | [§7](#7-is-the-call-graph-correct) · [graph/](graph/README.md) |
+| Does the call graph find every edge | the same four | **we lose** cross-file coverage, and recall in 4 of the 5 Go cells | [§7](#7-is-the-call-graph-correct) |
+| Call graph accuracy by language | each language's compiler or analyzer, no other tool | median precision **0.963** on release 0.65, 38 repositories | [graph/experiments/g9-language-oracles/](graph/experiments/g9-language-oracles/README.md) |
+| Indexing large repositories | nobody, our own runs | dotnet/runtime, 58,924 files, in 120 minutes and 11.7 GiB | [results/large_repos_2026_10/](results/large_repos_2026_10/README.md) |
 
 Two things are deliberately absent. **Documentation generation** (DeepWiki,
 Swimm) and **PR review** (CodeRabbit, Greptile) are capability comparisons we
@@ -174,6 +175,9 @@ collapse is published as a finding rather than quietly dropped.
 | Graphify | 43 / 43 | 1,658 | -8.9% | 7.4 | 31 of 43 | 0.003 |
 | code-review-graph | 43 / 43 | 1,710 | -6.0% | 7.2 | 26 of 43 | 0.046 |
 | *bare agent (control)* | 0 / 44 | 1,828 | baseline | 7.2 | n/a | n/a |
+
+48 questions were asked. Each tool is compared with the bare agent on the questions both completed:
+44 for repowise and CodeGraph, 43 for the other three. On those 43 the bare agent averaged 1,820.
 
 **CodeGraph is a genuine second.** The honest reading is that we lead a field in
 which more than one tool works, not that we are the only one that does. Serena is
@@ -341,22 +345,22 @@ wall.
 ## 5. The easy number: loading one commit's context
 
 This is the one-payload measurement almost everybody in this category publishes.
-It is real, it is easy, and it is not the same question as section 2. Measured on
+It is easy, and it is not the same question as section 2. Measured on
 the 30 most recent non-merge commits of `pallets/flask`, counted with
-deterministic `tiktoken` (`cl100k_base`):
+deterministic `tiktoken` (`cl100k_base`), October 2026:
 
 | Strategy | Tokens / commit |
 |---|---:|
-| naive (full contents of changed files) | 13,984 |
-| `git diff` only | 1,408 |
-| **`get_context`** | **393** |
+| Full contents of the changed files | 13,984 |
+| **`get_context`** | **2,586** |
+| `git diff` only | 1,412 |
 
-**35.6x pooled**, 29.3x mean, 7.9x median, 133.8x best case. Lead with the pooled
-figure: pooled is sum over sum, so it weights each commit by the tokens actually
-at stake, where a mean of per-commit ratios lets a one-line commit returning 40
-tokens count as much as one saving a hundred thousand. The
-`--min-repowise-tokens 200` guard drops those degenerate rows and 30 of 30
-commits passed it.
+**5.4x less than the files**, pooled over all 30 commits. The mean per commit is 3.9x and the median
+2.4x. It is **1.8x more than the diff**, because it returns every symbol in the changed files.
+
+**The earlier 393 tokens and 35.6x are withdrawn.** That run's server had opened the wrong workspace
+and answered "Target not found", which is short. Details and both files:
+[`results/bakeoff_2026_08/rung1/`](results/bakeoff_2026_08/rung1/README.md).
 
 ```bash
 .venv/Scripts/python.exe harness/token_efficiency_bench.py \
@@ -366,8 +370,9 @@ commits passed it.
 Paired SWE-QA runs put the same effect in an agent loop: **-49% to -70% tool
 calls** and **-69% to -89% fewer files read** at answer quality on par with raw
 exploration, and `repowise distill` compresses noisy command output (test runs,
-`git log`, `git diff`) by **61% to 89%** with errors preserved. Full tables in
-[§7](#swe-qa-in-detail).
+`git log`, `git diff`) by **61% to 89%** with errors preserved
+([data](results/distill_2026_06/README.md)). Full SWE-QA tables are in
+[SWE-QA in detail](#swe-qa-in-detail).
 
 ---
 
@@ -417,7 +422,11 @@ means it cannot be tuned by picking a cutoff and adding a competitor can only
 break it. **Two arms were added after it was written and it held in all seven
 cells.**
 
-Read outright rather than as a pair, we are the most precise arm in **one cell of
+**The figures in this section are the August run, for all five tools.** Repowise was scored again in October
+and the claim still holds in all seven cells
+([new scores](graph/experiments/g4-oracle-anchored/README.md)).
+
+Read outright rather than as a pair, we were the most precise arm in **one cell of
 seven**, tied in one, and **beaten in five**: by code-review-graph on cobra and
 both syft cells, by Graphify on both gitleaks cells. Against the two arms this
 experiment started with, CodeGraph and codebase-memory-mcp, we are most precise in
@@ -447,11 +456,10 @@ arms, and the compiler, over roughly 1,600 edges, says **97.6% and 97.2%**. A
 person reading source and a type checker agreeing to within a point is the best
 evidence available that the hand-grading is accurate rather than self-serving.
 
-Limits: the oracle is two languages and stops at two. C#, Java, Kotlin and C++
-each need a toolchain and a working build per repository; Rust has the toolchain
-and no sound call-graph tool exists; Python, Ruby and PHP admit no oracle even in
-principle, because what a call resolves to can change at runtime. On those
-languages the hand-graded audit is the permanent method rather than a stopgap.
+**The five-tool comparison covers Go and TypeScript only.** Repowise alone is also graded against the
+compiler or analyzer of nine more languages, in
+[G9](graph/experiments/g9-language-oracles/README.md). The keys for Python and PHP come from type
+analysis (jedi and PHPStan), so calls that only exist at run time are not judged.
 Full results, method and caveats in [graph/README.md](graph/README.md).
 
 ---
@@ -497,7 +505,7 @@ cd health-defect && python run_benchmark.py     # see health-defect/README.md
 
 [repro/README.md](repro/README.md) says, per published claim, what it costs to
 reproduce, how long it takes, and which ones need credentials we cannot hand you.
-Full prerequisites are in [§7](#swe-qa-in-detail) below.
+Full prerequisites are in [SWE-QA in detail](#swe-qa-in-detail) below.
 
 ---
 
@@ -549,7 +557,10 @@ repowise-bench/
 │   └── refactoringminer.py           external type-level refactoring oracle
 │
 ├── results/bakeoff_2026_08/          every graded cell behind the head-to-head
-├── repro/README.md                   per-claim cost and time to reproduce
+├── results/codescalebench_2026_11/   large codebases, 31 tasks: per-trial metrics and a recompute script
+├── results/large_repos_2026_10/      index time and memory on three large repositories
+├── results/distill_2026_06/          command output before and after distill
+├── repro/README.md                   every claim: where its data is, cost and time to reproduce
 ├── data/                             static benchmark datasets
 ├── analysis/                         aggregation scripts
 ├── scripts/                          staging, prebuild and download utilities

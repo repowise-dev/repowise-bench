@@ -1,0 +1,83 @@
+{
+  "oracle": {
+    "_header": true,
+    "algorithm": "rta",
+    "analysed_file_count": 663,
+    "caller_key": "outermost-enclosing-function",
+    "functions_judged": 2979,
+    "functions_withheld": 0,
+    "go_version": "",
+    "load_errors": 0,
+    "oracle": "golang.org/x/tools/go/callgraph/rta",
+    "repo": "syft",
+    "root_count": 30,
+    "roots": [
+      "github.com/anchore/syft/examples/create_simple_sbom",
+      "github.com/anchore/syft/examples/source_detection",
+      "github.com/anchore/syft/examples/create_custom_sbom",
+      "github.com/anchore/syft/internal/jsonschema",
+      "github.com/anchore/syft/syft/pkg/cataloger/binary/internal/manager",
+      "github.com/anchore/syft/internal/spdxlicense/generate",
+      "github.com/anchore/syft/internal/packagemetadata/generate",
+      "github.com/anchore/syft/examples/decode_sbom",
+      "github.com/anchore/syft/syft/pkg/cataloger/internal/cpegenerate/dictionary/index-generator",
+      "github.com/anchore/syft/examples/source_from_image",
+      "github.com/anchore/syft/internal/capabilities/generate",
+      "github.com/anchore/syft/cmd/syft",
+      "github.com/anchore/syft/examples/source_from_registry",
+      "github.com/anchore/syft/internal/sourcemetadata/generate",
+      "github.com/anchore/syft/examples/select_catalogers"
+    ],
+    "tests": false
+  },
+  "repo": "syft",
+  "arms": {
+    "repowise": {
+      "version": "4fccb31ec",
+      "edges_in_scope": 4633,
+      "oracle_edges": 7898,
+      "matched": 4253,
+      "recall": 0.5385,
+      "recall_ci": [
+        0.5275,
+        0.5495
+      ],
+      "outside_oracle": 380,
+      "outside_share": 0.082,
+      "contradicted": 90,
+      "unjudged": 290,
+      "precision_vs_oracle": 0.9793,
+      "precision_ci": [
+        0.9746,
+        0.9831
+      ],
+      "unjudged_share": 0.0626,
+      "line_offsets_top": [
+        [
+          "(0, 0)",
+          4253
+        ],
+        [
+          "no_file_pair",
+          305
+        ],
+        [
+          "(10, 0)",
+          2
+        ],
+        [
+          "(-64, 0)",
+          2
+        ],
+        [
+          "(-21, 1)",
+          2
+        ],
+        [
+          "(5, 0)",
+          2
+        ]
+      ]
+    }
+  }
+}

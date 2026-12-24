@@ -1,0 +1,77 @@
+{
+  "oracle": {
+    "_header": true,
+    "algorithm": "rta",
+    "analysed_file_count": 203,
+    "caller_key": "outermost-enclosing-function",
+    "functions_judged": 480,
+    "functions_withheld": 0,
+    "go_version": "",
+    "load_errors": 0,
+    "oracle": "golang.org/x/tools/go/callgraph/rta",
+    "repo": "gitleaks",
+    "root_count": 18,
+    "roots": [
+      "github.com/zricethezav/gitleaks/v8/detect.test",
+      "github.com/zricethezav/gitleaks/v8/cmd/generate/config/utils.test",
+      "github.com/zricethezav/gitleaks/v8/report.test",
+      "github.com/zricethezav/gitleaks/v8/sources.test",
+      "github.com/zricethezav/gitleaks/v8/config.test",
+      "github.com/zricethezav/gitleaks/v8/cmd/generate/config",
+      "github.com/zricethezav/gitleaks/v8/detect/codec.test",
+      "github.com/zricethezav/gitleaks/v8",
+      "github.com/zricethezav/gitleaks/v8/cmd/generate/config/base.test"
+    ],
+    "tests": true
+  },
+  "repo": "gitleaks",
+  "arms": {
+    "repowise": {
+      "version": "4fccb31ec",
+      "edges_in_scope": 1686,
+      "oracle_edges": 1747,
+      "matched": 1641,
+      "recall": 0.9393,
+      "recall_ci": [
+        0.9271,
+        0.9496
+      ],
+      "outside_oracle": 45,
+      "outside_share": 0.0267,
+      "contradicted": 19,
+      "unjudged": 26,
+      "precision_vs_oracle": 0.9886,
+      "precision_ci": [
+        0.9822,
+        0.9927
+      ],
+      "unjudged_share": 0.0154,
+      "line_offsets_top": [
+        [
+          "(0, 0)",
+          1641
+        ],
+        [
+          "no_file_pair",
+          19
+        ],
+        [
+          "(-22, 0)",
+          4
+        ],
+        [
+          "(0, 9)",
+          4
+        ],
+        [
+          "(0, 158)",
+          3
+        ],
+        [
+          "(16, 0)",
+          2
+        ]
+      ]
+    }
+  }
+}

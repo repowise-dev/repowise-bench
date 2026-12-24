@@ -10,6 +10,11 @@ the same experiment.
 The bars for public wording were fixed before any number existed, in
 [`PREREGISTRATION.md`](PREREGISTRATION.md).
 
+## Main, 23 December 2026 (ships as 0.66)
+
+55 fixed repositories and 16 held-out ones, in 11 languages. Counts, commits and what went against us:
+[`results/066/`](results/066/).
+
 ## Repowise 0.65 (December 2026)
 
 38 repositories in 10 languages, at the pins below, scored with `score.py`

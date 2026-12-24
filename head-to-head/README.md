@@ -33,7 +33,7 @@ least one step that, if missed, produces a clean zero rather than an error.
 Nobody wins everything, and a page that said otherwise would be a marketing page.
 
 **We lead coverage.** `get_answer` returns the most gold files of anything in the
-field, 0.876 on the sealed django half against CodeGraph's 0.610, 19 wins to 1
+field, 0.876 on the sealed half (django and `cli/cli`) against CodeGraph's 0.610, 19 wins to 1
 loss head to head at p = 0.00004.
 
 **CodeGraph is the genuine second, on both layers.** 0.610 coverage, and -24.4%
@@ -61,8 +61,12 @@ is why Serena carries no Layer A coverage row. In the agent loop it is the
 interesting counter-case: less output than a bare agent while calling tools 42%
 *more* often. Busier, not leaner.
 
-**We lose indexing time, by about 22x.** Published with the work-done split
-rather than without it.
+**We lose indexing time, by about 22x.** That is a full index against a call graph alone. Building only
+the call graph, repowise has the lowest median time and memory of five tools
+([G6](../graph/experiments/g6-build-cost/README.md)).
+
+**Dates and versions.** This page is the August 2026 run. Repowise and the other tools have
+changed since.
 
 ---
 
@@ -178,7 +182,7 @@ zeros stand exactly as measured; the generalisation drawn from them never held.
 | corpus | language | arms | status |
 |---|---|---:|---|
 | `django/django` + `cli/cli`, 112 instances, 70 dev / **42 sealed** | Python, Go | 6 | **published**, sealed half evaluated once |
-| `django/django`, 48 questions, agent loop | Python | 6 | **published**, Codex and Claude Code |
+| `django/django`, 48 questions, agent loop | Python | 6 | **published**, Codex (43 or 44 questions completed per tool) and Claude Code (15 questions) |
 | `mui/material-ui`, 45 instances, 15 dev / **30 sealed** | JavaScript / TypeScript | 6 | **development half graded, sealed half untouched** |
 
 CocoIndex's sealed-half row was measured on 2026-08-09, later than the other
