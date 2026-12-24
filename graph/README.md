@@ -39,7 +39,7 @@ not require the arrows between the houses to be correct.
 | Question | Answer | Where |
 |---|---|---|
 | Are our edges true? | **In all 7 oracle cells, no tool that finds as much of the graph gets more of it right.** Checked against the Go compiler and the TypeScript checker | [below](#precision-against-a-compiler) |
-| Do we find every edge? | **No.** We lose oracle recall in all 5 Go cells, and cross-file coverage on 15 of 35 repositories | [below](#the-coverage-rows-we-lose) |
+| Do we find every edge? | **No.** We lose oracle recall in all 5 Go cells (4 of 5 in the [October rescore](experiments/g4-oracle-anchored/)), and cross-file coverage on 15 of 35 repositories | [below](#the-coverage-rows-we-lose) |
 | Hand-graded precision, 9 languages | **85.7% vs 58.6%** against CodeGraph, intervals disjoint | [G1](experiments/g1-edge-precision/) |
 | Can the resolver be tricked? | Nobody passes all three mutations. Two arms cannot be tested at all | [below](#can-the-resolver-be-fooled) |
 | Build speed | **We are not faster.** Fastest on 14 of 35 repositories against CodeGraph's 16 | [G6](experiments/g6-build-cost/) |
@@ -72,7 +72,7 @@ has a written protocol and no run behind it.
 | **G5** | [Adversarial invariance](experiments/g5-invariance/) | Does the resolver actually resolve, or does it match names? | **scored, four arms, Go** |
 | **G6** | [Graph build cost](experiments/g6-build-cost/) | Seconds and peak memory to produce the graph, and nothing else. | **five arms, 35 repos, 175 cells, 0 failed** |
 | G7 | Language breadth *(closed unwritten)* | Every tool claims 20 to 40 languages. How many of them work? | results, no page; [why](experiments/README.md#g7-language-breadth-as-a-number) |
-| **G9** | [Graded against each compiler](experiments/g9-language-oracles/) | How accurate is our own call graph per language, judged by each language's compiler? Repowise only, no comparison. | **repowise only, Java, C#, C, C++, Rust against the compiler, Python against jedi, 15 cells, 5 held out** |
+| **G9** | [Graded against each compiler](experiments/g9-language-oracles/) | How accurate is our own call graph per language, judged by each language's compiler? Repowise only, no comparison. | **repowise only. Release 0.65: 38 repositories, 10 languages. [Main, December 2026](experiments/g9-language-oracles/results/066/): 71 repositories, 11 languages, 16 held out** |
 
 ### The five arms
 

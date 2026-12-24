@@ -1,0 +1,70 @@
+{
+  "oracle": {
+    "_header": true,
+    "algorithm": "rta",
+    "analysed_file_count": 35,
+    "caller_key": "outermost-enclosing-function",
+    "functions_judged": 584,
+    "functions_withheld": 0,
+    "go_version": "",
+    "load_errors": 0,
+    "oracle": "golang.org/x/tools/go/callgraph/rta",
+    "repo": "cobra",
+    "root_count": 4,
+    "roots": [
+      "github.com/spf13/cobra.test",
+      "github.com/spf13/cobra/doc.test"
+    ],
+    "tests": true
+  },
+  "repo": "cobra",
+  "arms": {
+    "repowise": {
+      "version": "4fccb31ec",
+      "edges_in_scope": 1466,
+      "oracle_edges": 2059,
+      "matched": 1452,
+      "recall": 0.7052,
+      "recall_ci": [
+        0.6851,
+        0.7245
+      ],
+      "outside_oracle": 14,
+      "outside_share": 0.0095,
+      "contradicted": 8,
+      "unjudged": 6,
+      "precision_vs_oracle": 0.9945,
+      "precision_ci": [
+        0.9892,
+        0.9972
+      ],
+      "unjudged_share": 0.0041,
+      "line_offsets_top": [
+        [
+          "(0, 0)",
+          1452
+        ],
+        [
+          "no_file_pair",
+          7
+        ],
+        [
+          "(0, -22)",
+          3
+        ],
+        [
+          "(0, -7)",
+          1
+        ],
+        [
+          "(-69, 7)",
+          1
+        ],
+        [
+          "(5, 0)",
+          1
+        ]
+      ]
+    }
+  }
+}

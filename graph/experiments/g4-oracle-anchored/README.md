@@ -10,6 +10,25 @@ match the TypeScript oracle's. Any earlier Go figure on this page is superseded
 and should not be quoted; [the method section](#the-method-and-the-one-idea-that-makes-it-work)
 says what changed and why.
 
+**Newer Repowise scores.** The tables below are the August run, for all five tools. Repowise was
+scored again on 3 October 2026 (`4fccb31ec`), against the same answer keys. The other tools were not rerun.
+
+| Cell | Precision | Recall |
+|---|---:|---:|
+| cobra (with tests) | 0.995 | 0.705 |
+| gitleaks (no tests) | 0.991 | 0.971 |
+| gitleaks (with tests) | 0.989 | 0.939 |
+| syft (no tests) | 0.979 | 0.539 |
+| syft (with tests) | 0.982 | 0.341 |
+| zod (no tests) | 0.995 | 0.796 |
+| hono (no tests) | 0.976 | 0.806 |
+
+The claim below still holds in all seven cells. Repowise is now also the most precise on both syft cells, and
+leads recall on gitleaks without tests. Scores with their buckets: [`main-2026-10-03/`](main-2026-10-03/).
+In the Go files there, `roots` lists the main packages and `root_count` counts their `main` and `init` functions, so
+it is twice the number listed. With tests on, Go loads some packages a second time, so a few are listed twice.
+0.65 scores for zod and hono: [G9](../g9-language-oracles/results/065/TABLE.md).
+
 ## Why this experiment exists
 
 Every graph-quality number in this field, including ours, is scored against

@@ -1,0 +1,38 @@
+[
+  {
+    "label": "pytest -q (11 failures)",
+    "command": "python -m pytest -q",
+    "raw_tokens": 3374,
+    "distilled_tokens": 1317,
+    "savings_pct": 61.0,
+    "failed_lines_preserved": "11/11"
+  },
+  {
+    "label": "git log -50",
+    "command": "git log -50",
+    "raw_tokens": 3064,
+    "distilled_tokens": 331,
+    "savings_pct": 89.2
+  },
+  {
+    "label": "git log --oneline -30",
+    "command": "git log --oneline -30",
+    "raw_tokens": 321,
+    "distilled_tokens": 321,
+    "savings_pct": 0.0
+  },
+  {
+    "label": "git status",
+    "command": "git status",
+    "raw_tokens": 83,
+    "distilled_tokens": 83,
+    "savings_pct": 0.0
+  },
+  {
+    "label": "git diff (30 upstream commits)",
+    "command": "git diff 16c8650~30..16c8650",
+    "raw_tokens": 62833,
+    "distilled_tokens": 8635,
+    "savings_pct": 86.3
+  }
+]

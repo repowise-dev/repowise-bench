@@ -1,0 +1,79 @@
+{
+  "oracle": {
+    "_header": true,
+    "oracle": "typescript 5.9.3 checker",
+    "algorithm": "tsc-resolved-signature",
+    "tests_included": false,
+    "tsconfig": null,
+    "config_errors": 0,
+    "subdirs": [
+      "src"
+    ],
+    "analysed_file_count": 185,
+    "root_count": null,
+    "load_errors": 0,
+    "counts": {
+      "call_sites": 3199,
+      "resolved": 3132,
+      "unresolved": 67,
+      "top_level": 25,
+      "external_target": 1835,
+      "abstract_target": 385,
+      "emitted": 706,
+      "jsx_skipped": 0,
+      "functions": 658,
+      "functions_withheld": 178,
+      "functions_judged": 480
+    }
+  },
+  "repo": "hono",
+  "arms": {
+    "repowise": {
+      "version": "4fccb31ec",
+      "edges_in_scope": 683,
+      "oracle_edges": 706,
+      "matched": 569,
+      "recall": 0.8059,
+      "recall_ci": [
+        0.7752,
+        0.8334
+      ],
+      "outside_oracle": 114,
+      "outside_share": 0.1669,
+      "contradicted": 14,
+      "unjudged": 100,
+      "precision_vs_oracle": 0.976,
+      "precision_ci": [
+        0.9601,
+        0.9856
+      ],
+      "unjudged_share": 0.1464,
+      "line_offsets_top": [
+        [
+          "(0, 0)",
+          569
+        ],
+        [
+          "no_file_pair",
+          73
+        ],
+        [
+          "(0, 72)",
+          2
+        ],
+        [
+          "(0, 117)",
+          2
+        ],
+        [
+          "(0, -42)",
+          2
+        ],
+        [
+          "(205, 0)",
+          2
+        ]
+      ]
+    }
+  }
+}
